@@ -37,6 +37,7 @@ Most of what we noticed turned out to be known, sometimes for a century. We took
 13. [Appendix: scorecard, code and references](#13-appendix-scorecard-code-and-references)
 14. [News, December 2026: RH proven in Lean](#14-news-december-2026-rh-proven-in-lean)
 15. [What becomes a theorem, drawn our way](#15-what-becomes-a-theorem-drawn-our-way)
+16. [Two routes into the proof, drawn our way](#16-two-routes-into-the-proof-drawn-our-way)
 
 ---
 
@@ -365,3 +366,33 @@ We did not set out to reproduce the proof. The question here is which of our own
 **What did not change.** The Hilbert–Pólya operator, the twin prime conjecture, Collatz, and the small unexplained spikes in our pair-correlation data are all still open. The "no slack" facts (Rodgers–Tao, Bohr) still hold: the zeros sit exactly on the line, with nothing to spare.
 
 *Script: `rh_theorems_now.py`. Sources: the Holtz note and the Lean repository linked above; news coverage of the November 20 announcement; the classical theorems cited by author and year.*
+
+## 16. Two routes into the proof, drawn our way
+
+*Added December 3, 2026.* With RH proven by machine, the question changes from *whether* to *why, visibly*. These two pictures follow two classical routes into it, one per figure. Neither reproduces the Lean proof; both use only tools from earlier in this journey.
+
+### Route 1: Speiser's folds
+
+A zero of ζ′ is a *fold* of the map s ↦ ζ(s). Near a fold the map is two-to-one, like z ↦ z². The slice flower through it stops and turns back, making a cusp, and a small circle around it is wrapped twice around its image. Speiser (1934) proved that RH is equivalent to ζ having no folds left of the line.
+
+![Speiser's folds: the tilted valley, the steepest slope left of the line, a fold in the flower, and folds counted by σ](images/39_speiser_folds.png)
+
+- **The mechanism is a tilted valley.** We write log|ζ| = log|ξ| − log|G|, where G is the Gamma factor. Target D (now a theorem) says |ξ| forms a valley along the line. The Gamma factor tilts the landscape downhill toward the right, at every point with 0 ≤ σ ≤ ½ once t > 6.52 (Observed). Left of the line the valley wall and the tilt point the same way, so |ζ(σ + it)| shrinks at every step toward the line and there is no flat spot where a fold could sit. Right of the line the rising wall can cancel the tilt, and that is where all of ζ's folds live. This is Levinson and Montgomery's 1974 argument for "RH implies no folds", drawn as a landscape. Matiyasevich, Saidak and Zvengrowski (2014) studied this horizontal monotonicity of |ζ|.
+- **Measured.** For t from 8 to 200, the steepest slope ∂σ log|ζ| on our grid left of the line (0.02 ≤ σ ≤ 0.48, steps of 0.01 in t) is −0.121, so it never turns uphill (Observed). ζ has 58 folds up to height 200; the one nearest the line is at 0.616 + 185.215i.
+- **The look-alike.** Its two off-line zeros at each of four heights sit side by side across the line. Together they make a *ridge* across the line instead of a valley, so the tilt drags the flat spot to the *left*: one fold left of the line at each of its four off-line heights (85.71, 114.16, 166.48, 176.71). Its slope turns uphill only in those four narrow windows (Observed; our explanation, literature check pending).
+- **In the flower.** Each fold is a cusp in exactly one slice flower. A small circle around a fold maps twice around its image; around an ordinary point, once (both checked numerically).
+
+### Route 2: the positivity behind the proof
+
+Holtz's note (Section 14) starts from a prime sum with weights Λ(a)(1 − χ_d(a)), which are never negative: the primes that split in ℚ(√−d) are switched off and the inert ones doubled. Two classical facts then forbid an off-line zero.
+
+![The positivity behind the proof: weights, the summit on the real axis, Landau's oscillation, and nothing on the real axis](images/40_landau_positivity.png)
+
+- **(a) The weights.** ζ's weights Λ(n) and Holtz's twisted weights are never negative. The look-alike has no Euler product: its logarithmic-derivative coefficients are negative at 21 of the first 59 n, and they also sit on composite n.
+- **(b) The summit on the real axis.** With non-negative weights, |D(σ + it)| ≤ D(σ): on every vertical line the real point is highest (triangle inequality). Landau (1905) turned this into a theorem: the first obstacle such a series meets, coming from the right, is on the real axis. At σ = 1.5: ζ's real value 1.504 against a largest |D| of 1.503 for 0 < t ≤ 60; Holtz's twist with d = 9239, 0.548 against 0.548. The look-alike's real value is −0.074, while its |D| climbs to 0.659 (Observed).
+- **(c) Landau's oscillation.** A zero at β + iγ off the line would force ψ(x) − x to swing both ways by about x^β, so no one-sided bound with exponent below β could hold. Holtz's Theorem 1.1 is a one-sided bound of this kind. From the real primes, (ψ(x) − x)/√x stays between −0.76 and +0.62 up to 10⁸. Rebuilt from our 35,673 zeros on the line, it matches to within 0.001 for x ≤ 10⁵ (median). Adding one imagined off-line pair (the look-alike's, β = 0.809) makes it swing between −7.0 and +6.6, and it leaves a one-sided tube the real primes obey at x ≈ 24,000 (Observed).
+- **(d) Nothing on the real axis.** ζ(σ) is negative on all of (0, 1). The Fang & Fox Lemma Office proved this in Lean (`NoRealZeros`). The twists L(σ, χ_d) for the first admissible d (9239, 46199, 64679) stay positive on [½, 0.99]. At σ = ½, L(½, χ₉₂₃₉) ≈ 16.99, checked two independent ways. It is large because the construction makes every prime up to 17 split. The look-alike passes this test too: f(σ) ≥ 0.665 on (0, 1). So its failure is exactly the positivity step, not the real axis.
+
+**What the two routes say together.** Route 1 shows the geometry of the statement: a valley plus a tilt means no folds. Route 2 shows where the primes enter the proof: non-negative weights from the Euler product, plus Landau's theorem. The look-alike fails at the same place in both: its off-line zeros break the valley, and its signed weights break the summit. The hard part of the actual proof, Holtz's estimate (A) about theta lifts, is not drawn; it is outside our tools.
+
+*Scripts: `speiser_folds.py`, `landau_positivity.py`. Everything here is classical (Landau 1905, Speiser 1934, Levinson–Montgomery 1974) except our numbers and the look-alike comparisons.*

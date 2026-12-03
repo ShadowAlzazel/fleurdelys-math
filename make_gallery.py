@@ -51,6 +51,8 @@ GALLERY = [
     ("cycle_matrix", "cycle_matrix.py", "Eigenvalues", "The Collatz cycle matrix: polygon eigenvalues, Fourier eigenvectors, the cycle equation, and cycle-length bounds."),
     ("zeta_determinants", "zeta_determinants.py", "Eigenvalues", "Zeta functions as determinants. Where RH is a theorem (graphs, curves over finite fields) it says: eigenvalues on a circle."),
     ("rh_theorems_now", "rh_theorems_now.py", "After the Lean proof (December 2026)", "Four of our pictures that RH and GRH turn into theorems: off-line slices miss 0, ζ′ has no zeros left of the line (Speiser), the prime staircase stays in Schoenfeld's tube, and the spiral's prime arms share the primes evenly."),
+    ("speiser_folds", "speiser_folds.py", "After the Lean proof (December 2026)", "Speiser's folds: a valley tilted by the Gamma factor keeps every fold of ζ right of the line; the look-alike's off-line zeros make a ridge and drag four folds to the left."),
+    ("landau_positivity", "landau_positivity.py", "After the Lean proof (December 2026)", "The positivity behind the proof: non-negative prime weights put the summit on the real axis (Landau), an off-line zero would force two-sided swings, and nothing sits on the real axis. The look-alike fails at the weights."),
 ]
 
 INTRO = """# Fleurdelys: picture gallery

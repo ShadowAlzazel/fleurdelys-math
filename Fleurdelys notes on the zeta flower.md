@@ -1144,3 +1144,21 @@ RH and GRH for Dirichlet L-functions: **proven in Lean (Alpöge with Claude, Nov
 | File | What it does |
 | --- | --- |
 | rh\_theorems\_now.py | Four pictures that RH and GRH turn into theorems, each with the Davenport–Heilbronn control. |
+
+### Journey log, continued (Dec 3, 2026)
+
+| Step | Idea or question | What we found |
+| --- | --- | --- |
+| 59 | Route 1: Speiser's folds, drawn as a landscape | `speiser_folds.py`. log|ζ| = log|ξ| − log|G|: the valley (target D) plus the Gamma tilt (Re G′/G > 0 on 0 ≤ σ ≤ ½ for t > 6.52) leaves no flat spot left of the line, so no folds (Levinson–Montgomery 1974). Steepest slope ∂σ log|ζ| on our grid left of the line, 8 ≤ t ≤ 200: −0.121. The look-alike's off-line pairs make a ridge across the line and the tilt drags a fold left at each: slope uphill only in 85.58–85.81, 114.09–114.24, 166.44–166.52, 176.61–176.79. A circle of radius 0.05 around a fold maps twice around its image (control: once). |
+| 60 | Route 2: the positivity behind the proof | `landau_positivity.py`. Weights Λ(n) and Λ(n)(1 − χ_d(n)) (d = 9239, the first admissible prime; the primes dividing 18480 all split) are never negative; the look-alike's −f′/f coefficients are negative at 21 of n = 2..60. Summit at σ = 1.5: ζ 1.504 vs largest |D| 1.503; Holtz 0.548 vs 0.548; look-alike −0.074 vs 0.659. (ψ − x)/√x stays in [−0.76, +0.62] to 10⁸, rebuilt from 35,673 zeros to within 0.001 (median, x ≤ 10⁵); one imagined off-line pair (β = 0.809) swings it to ±7 and leaves a one-sided tube at x ≈ 24,000 (Landau's oscillation). ζ(σ) < 0 on (0, 1) (Fang & Fox Lean `NoRealZeros`); L(σ, χ_d) > 0 on [½, 0.99] for d = 9239, 46199, 64679, with L(½, χ₉₂₃₉) = 16.99024 by two independent methods (large because every prime up to 17 splits). The look-alike passes the real-axis test (f(σ) ≥ 0.665 on (0, 1)) and fails only positivity. |
+
+Both routes are classical (Landau 1905, Speiser 1934, Levinson–Montgomery 1974; horizontal monotonicity studied by Matiyasevich–Saidak–Zvengrowski 2014). Ours: the numbers, the look-alike comparisons, and the ridge explanation of its left folds (literature check pending). JOURNEY.md section 16; gallery pictures 39 and 40.
+
+&#91;image: Speiser's folds: the tilted valley, the steepest slope left of the line, a fold in the flower, and folds counted by σ. Script: speiser_folds.py.\]
+
+&#91;image: The positivity behind the proof: weights, the summit on the real axis, Landau's oscillation, and nothing on the real axis. Script: landau_positivity.py.\]
+
+| File | What it does |
+| --- | --- |
+| speiser\_folds.py | Speiser's folds as a tilted valley; monotonicity left of the line; a fold in the flower; folds counted by σ, for ζ and the look-alike. |
+| landau\_positivity.py | Non-negative prime weights, the summit on the real axis, Landau's oscillation with an imagined off-line pair, and the real-axis condition. |

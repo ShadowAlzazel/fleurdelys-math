@@ -218,6 +218,14 @@ and a step-by-step log, is in `Fleurdelys notes on the zeta flower.md` at the re
 
 ![Four of our pictures that RH and GRH turn into theorems: off-line slices miss 0, ζ′ has no zeros left of the line (Speiser), the prime staircase stays in Schoenfeld's tube, and the spiral's prime arms share the primes evenly.](38_rh_theorems_now.png)
 
+**39. Speiser's folds: a valley tilted by the Gamma factor keeps every fold of ζ right of the line; the look-alike's off-line zeros make a ridge and drag four folds to the left.** (`speiser_folds.py`)
+
+![Speiser's folds: a valley tilted by the Gamma factor keeps every fold of ζ right of the line; the look-alike's off-line zeros make a ridge and drag four folds to the left.](39_speiser_folds.png)
+
+**40. The positivity behind the proof: non-negative prime weights put the summit on the real axis (Landau), an off-line zero would force two-sided swings, and nothing sits on the real axis. The look-alike fails at the weights.** (`landau_positivity.py`)
+
+![The positivity behind the proof: non-negative prime weights put the summit on the real axis (Landau), an off-line zero would force two-sided swings, and nothing sits on the real axis. The look-alike fails at the weights.](40_landau_positivity.png)
+
 
 ## The user's own figures
 
