@@ -212,6 +212,13 @@ and a step-by-step log, is in `Fleurdelys notes on the zeta flower.md` at the re
 ![Zeta functions as determinants. Where RH is a theorem (graphs, curves over finite fields) it says: eigenvalues on a circle.](37_zeta_determinants.png)
 
 
+## After the Lean proof (December 2026)
+
+**38. Four of our pictures that RH and GRH turn into theorems: off-line slices miss 0, ζ′ has no zeros left of the line (Speiser), the prime staircase stays in Schoenfeld's tube, and the spiral's prime arms share the primes evenly.** (`rh_theorems_now.py`)
+
+![Four of our pictures that RH and GRH turn into theorems: off-line slices miss 0, ζ′ has no zeros left of the line (Speiser), the prime staircase stays in Schoenfeld's tube, and the spiral's prime arms share the primes evenly.](38_rh_theorems_now.png)
+
+
 ## The user's own figures
 
 Two figures from the user's work on eigenspaces of Collatz cycles are kept at full size in [`../cycle_kernels/`](../cycle_kernels/), with their own README.

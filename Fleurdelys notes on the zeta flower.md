@@ -1117,3 +1117,30 @@ Two numbers were stated more carefully there than in a quick summary: the Merten
 **Correction (append-only).** Step 54 above, and the same lines in CLAUDE.md and the write-up, say `JOURNEY.md` has "27 of the gallery pictures". It has **26**: a count of the image lines in the file, and the page build, both give 26.
 
 To update the page after extending `JOURNEY.md`: `python make_journey_html.py`. It needs the `markdown` package (now in requirements.txt).
+
+## Session 3: RH proven in Lean, and what it turns into theorems (Dec 3, 2026)
+
+### Journey log, continued
+
+| Step | Idea or question | What we found |
+| --- | --- | --- |
+| 56 | Read Holtz, "The Riemann Hypothesis for humans" (arXiv 2612.03144) | A 6-page reduction, not a full proof: RH follows from an arithmetic estimate (A) that the note says it does not derive. Its engine is Landau's positivity theorem applied to a prime sum with weight Λ(a)(1 − χ_d(a)) ≥ 0. It cites the November 20, 2026 announcement of a Lean proof of RH and GRH by Levent Alpöge with Claude. |
+| 57 | Check the cited Lean proof | Sernau's rewrite `lsernau/grh-lean` is at the cited commit `72fead1`. Its `riemannHypothesis` has Mathlib's own type `RiemannHypothesis`, and the GRH statements are standard. Its README reports only the three standard axioms and three independent kernel checkers. Not rebuilt here (needs 12 cores and 24 GB). News reports: certified by the Lean FRO and Mathlib Initiative on November 21; no human read-through or refereed paper yet; publicly disputed by at least one mathematician. |
+| 58 | Which of our pictures become theorems | `rh_theorems_now.py`, four panels (below). JOURNEY.md sections 14 (news) and 15 (theorems) appended; gallery picture 38. |
+
+### Status (append-only update to every earlier "RH is open")
+
+RH and GRH for Dirichlet L-functions: **proven in Lean (Alpöge with Claude, November 2026); human review pending.** Targets A–D, Li's criterion and the Mertens bound are each equivalent to RH, so each now holds on the same terms. The Davenport–Heilbronn function is not covered (no Euler product) and keeps its off-line zeros. Hilbert–Pólya (an operator) is still open. The proof's shape matches our step-52 lesson: an Euler product plus a positivity argument.
+
+### Four pictures that become theorems (`rh_theorems_now.py`)
+
+- **(a) Target B.** ζ(σ + it) for σ = 0.55, 0.6, 0.75 and t ∈ [10, 200] comes within 0.0389, 0.0762 and 0.1795 of 0, never reaching it; the theorem now covers every height. The look-alike's slice at σ = 0.8085 passes through 0 near t = 85.70.
+- **(b) Target C (Speiser 1934).** ζ′ has 58 zeros with 0 < Re s < 3 and 1 ≤ t ≤ 200 (Berndt's main term 56.3); the first is 2.4632 + 23.2983i (matches the known value), the leftmost has Re s = 0.616, none is left of the line. The look-alike's derivative has 102 zeros up to 200, and exactly four left of the line: 0.4054 + 85.7051i, 0.4748 + 114.1608i, 0.4933 + 166.4798i, 0.4403 + 176.7080i, at the heights of its four off-line zeros. Speiser passes the look-alike test.
+- **(c) Von Koch 1901, Schoenfeld 1976.** Given RH, |π(x) − li(x)| < √x log x/8π for x ≥ 2657. Up to 10⁸ the staircase uses at most 96% of the tube (near 2657) and 10% at 10⁸, where π(10⁸) = 5,761,455 and li(10⁸) ≈ 5,762,209; π(x) < li(x) throughout (Littlewood 1914: not forever).
+- **(d) GRH and the spiral arms mod 44.** Each of the 20 arms gets li(x)/20 with error O(√x log² x). Measured to 10⁸: every arm within 0.013·√x log x of its share. The 5 quadratic-residue arms (1, 5, 9, 25, 37) run behind, by 131 primes on average near 10⁸, against +5 for the other 15 arms: Chebyshev's bias (Rubinstein–Sarnak 1994, under GRH plus the still-open linear-independence hypothesis).
+
+&#91;image: Off-line slices, zeros of ζ′ against the look-alike's derivative, the prime staircase in Schoenfeld's tube, and the 20 prime arms mod 44. Script: rh_theorems_now.py.\]
+
+| File | What it does |
+| --- | --- |
+| rh\_theorems\_now.py | Four pictures that RH and GRH turn into theorems, each with the Davenport–Heilbronn control. |

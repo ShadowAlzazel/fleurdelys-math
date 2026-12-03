@@ -35,6 +35,8 @@ Most of what we noticed turned out to be known, sometimes for a century. We took
 11. [Eigenvalues: where the journey started](#11-eigenvalues-where-the-journey-started)
 12. [Where this leaves us](#12-where-this-leaves-us)
 13. [Appendix: scorecard, code and references](#13-appendix-scorecard-code-and-references)
+14. [News, December 2026: RH proven in Lean](#14-news-december-2026-rh-proven-in-lean)
+15. [What becomes a theorem, drawn our way](#15-what-becomes-a-theorem-drawn-our-way)
 
 ---
 
@@ -323,3 +325,43 @@ Every picture names its script in the [gallery](images/README.md). Full-size ver
 - **Eigenvalues and determinants:** Littlewood 1912; Redheffer 1977; Odlyzko–te Riele 1985; Li 1997; Bombieri–Lagarias 1999; Berry–Keating 1999; Connes 1999; Artin–Mazur 1965; Ruelle 1976; Ihara 1966; Hashimoto 1989; Bass 1992; Lubotzky–Phillips–Sarnak 1988; Friedman 2008; Hasse 1933; Weil 1948; Deligne 1974.
 
 *Written November 2026. The pictures and numbers come from the scripts in this repository; the history of each idea comes from the published literature named above.*
+
+---
+
+## 14. News, December 2026: RH proven in Lean
+
+*Added December 3, 2026. The sections above were written on November 25 and are kept as they were; where they say RH is open, read this section.*
+
+While this journey was being written up, the Riemann Hypothesis received a machine-checked proof.
+
+- **The announcement.** On November 20, 2026, Levent Alpöge announced a proof of the Riemann Hypothesis and of the Generalized Riemann Hypothesis for Dirichlet L-functions, found with Claude and written in Lean 4. News reports say the Lean FRO and the Mathlib Initiative checked the statement and the proof the next day.
+- **A shorter rewrite, which we read.** Luke Sernau and colleagues at Anthropic, with Claude, published a rewrite of about 300,000 lines (76,000 in a compact edition): [`lsernau/grh-lean`](https://github.com/lsernau/grh-lean). Its main theorem has exactly Mathlib's own type `RiemannHypothesis`. Its README says it uses only Lean's three standard axioms and passes three independent kernel checkers. We read the statements; we did not rebuild it (that needs 12 cores and 24 GB for one to two hours).
+- **A human-readable start.** Olga Holtz's note [arXiv 2612.03144](https://arxiv.org/abs/2612.03144) (December 2) writes out the first half of the argument by hand. It reduces RH to an arithmetic estimate on prime sums, then says plainly that the estimate is *not* derived there. Its engine is a positivity argument: a weighted sum over primes that is never negative cannot have the pole an off-line zero would create (Landau's theorem).
+- **What is still missing.** No mathematician has read the full proof, no refereed paper exists yet, and at least one mathematician has publicly disputed the claim. The Lean check says the formal proof proves the formal statement; human review is the next step.
+
+**Updated scorecard.**
+
+| Claim | Status on December 3, 2026 |
+| --- | --- |
+| Riemann Hypothesis | Proven in Lean (Alpöge with Claude, November 2026); human review pending |
+| GRH for Dirichlet L-functions | Proven in Lean, same proof; human review pending |
+| Targets A–D, Li's criterion, the Mertens bound | Each equivalent to RH, so each now true on the same terms |
+| The Davenport–Heilbronn look-alike has zeros off the line | Unchanged: it has no Euler product, and the proof does not cover it |
+| An operator whose eigenvalues are ζ's zeros (Hilbert–Pólya) | Still open: the proof does not go through an operator |
+
+**How it fits the journey.** Section 12 concluded that a proof would need both the primes (an Euler product) and a positivity reason. The published outline has exactly that shape: a sum over primes weighted by Λ(a)(1 − χ(a)) ≥ 0, which only an Euler product provides, and Landau's positivity theorem. The look-alike cannot even be written in that form.
+
+## 15. What becomes a theorem, drawn our way
+
+We did not set out to reproduce the proof. The question here is which of our own pictures turn into pictures of theorems now. Each panel below takes a classical theorem of the form "RH (or GRH) implies X" and draws X. Each statement now holds on the same terms as RH: proven in Lean, human review pending. The numbers in each panel are our own checks.
+
+![Four pictures that become theorems after the Lean proof](images/38_rh_theorems_now.png)
+
+- **(a) The off-line flowers never touch 0 (target B).** The curves ζ(0.55 + it), ζ(0.6 + it), ζ(0.75 + it) for t from 10 to 200 come within 0.039, 0.076 and 0.179 of the origin and never reach it (Observed). That they never reach it at any height is now a theorem. The look-alike's slice through its off-line zero passes straight through 0.
+- **(b) No folds left of the line (target C, Speiser 1934).** Speiser proved that RH is equivalent to ζ′ having no zeros in 0 < Re s < ½. Up to height 200, ζ′ has 58 zeros (Berndt's formula predicts about 56), and the leftmost sits at Re s = 0.616 (Observed). The look-alike's derivative has 102 zeros up to height 200, and exactly four lie left of the line, at heights 85.71, 114.16, 166.48 and 176.71. Those are the heights of its four off-line zeros (Observed). Speiser's picture passes our look-alike test perfectly.
+- **(c) The prime staircase stays in a tube.** Von Koch (1901) showed that RH bounds the error in the prime number theorem by about √x log x. Schoenfeld (1976) made the constant explicit: |π(x) − li(x)| < √x log x / 8π for x ≥ 2657. Both were conditional; now they hold. Up to 10⁸, π(x) − li(x) uses 96% of that tube near x = 2657 and 10% at 10⁸ (π(10⁸) = 5,761,455, li(10⁸) ≈ 5,762,209), and π(x) stays below li(x) throughout (Observed). It is known that π(x) overtakes li(x) eventually (Littlewood 1914), far beyond our range.
+- **(d) The prime spiral's arms share the primes evenly.** In the spiral of Section 6, the primes sit on 20 arms, one for each residue class mod 44 coprime to 44. GRH for Dirichlet L-functions gives each arm its share li(x)/20 with error O(√x log² x). That is now a theorem, so the arms we saw are fair to within √x-sized wobbles. Measured up to 10⁸, every arm stays within 0.013·√x log x of its share (Observed). The 5 arms of quadratic residues (1, 5, 9, 25, 37) run behind the other 15. That is Chebyshev's bias, explained by Rubinstein and Sarnak (1994) under GRH plus a linear-independence hypothesis on the zeros that is still open.
+
+**What did not change.** The Hilbert–Pólya operator, the twin prime conjecture, Collatz, and the small unexplained spikes in our pair-correlation data are all still open. The "no slack" facts (Rodgers–Tao, Bohr) still hold: the zeros sit exactly on the line, with nothing to spare.
+
+*Script: `rh_theorems_now.py`. Sources: the Holtz note and the Lean repository linked above; news coverage of the November 20 announcement; the classical theorems cited by author and year.*

@@ -50,6 +50,7 @@ GALLERY = [
     ("hilbert_polya", "hilbert_polya.py", "Eigenvalues", "Hilbert–Pólya: w = 1 − 1/s turns the critical line into the unit circle; RH ⇔ every zero on it (Li's criterion)."),
     ("cycle_matrix", "cycle_matrix.py", "Eigenvalues", "The Collatz cycle matrix: polygon eigenvalues, Fourier eigenvectors, the cycle equation, and cycle-length bounds."),
     ("zeta_determinants", "zeta_determinants.py", "Eigenvalues", "Zeta functions as determinants. Where RH is a theorem (graphs, curves over finite fields) it says: eigenvalues on a circle."),
+    ("rh_theorems_now", "rh_theorems_now.py", "After the Lean proof (December 2026)", "Four of our pictures that RH and GRH turn into theorems: off-line slices miss 0, ζ′ has no zeros left of the line (Speiser), the prime staircase stays in Schoenfeld's tube, and the spiral's prime arms share the primes evenly."),
 ]
 
 INTRO = """# Fleurdelys: picture gallery
