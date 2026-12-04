@@ -106,3 +106,12 @@ Reduced copies of every picture, in journey order and with one-line captions, ar
 New here? Read [`JOURNEY.md`](JOURNEY.md): a follow-along account of the whole exploration in pictures, with every claim marked as proven, open, or observed in our code.
 
 The same journey is also a web page: [`index.html`](index.html), built from `JOURNEY.md` by `python make_journey_html.py`. With GitHub Pages turned on for this repository (Settings → Pages → Deploy from a branch → `main`, `/ (root)`), it is served as the site's front page.
+
+## Sister repositories
+
+*Added December 4, 2026.* The exploration continues in two sister repositories, with the same habits: pictures first, a look-alike control for every idea, and every claim tagged as proven, open or observed.
+
+- [Fang & Fox Lemma Office](https://github.com/ShadowAlzazel/Fang-and-Fox-Lemma-Office): proofs written for a mathematician to follow, with Lean 4 as the receipt. Threads that start here: Li's criterion (section 11 of the journey) and the Beal flowers, Newton and Belyi maps for Aˣ + Bʸ = Cᶻ with look-alike controls.
+- [Black Swan Jeweled Math](https://github.com/ShadowAlzazel/black-swan-jeweled-math): the same kind of questions about Boolean satisfiability. Its XOR-SAT look-alike plays the role of the Davenport–Heilbronn function here. Experiment 11 asks what a cut through a 3-SAT formula must remember; on a square grid a straight cut of height h carries exactly F(h + 2) types, a Fibonacci number.
+
+Section 14 of [`JOURNEY.md`](JOURNEY.md) says the same for outside readers.

@@ -35,6 +35,7 @@ Most of what we noticed turned out to be known, sometimes for a century. We took
 11. [Eigenvalues: where the journey started](#11-eigenvalues-where-the-journey-started)
 12. [Where this leaves us](#12-where-this-leaves-us)
 13. [Appendix: scorecard, code and references](#13-appendix-scorecard-code-and-references)
+14. [Where the journey went next](#14-where-the-journey-went-next)
 
 ---
 
@@ -323,3 +324,18 @@ Every picture names its script in the [gallery](images/README.md). Full-size ver
 - **Eigenvalues and determinants:** Littlewood 1912; Redheffer 1977; Odlyzko–te Riele 1985; Li 1997; Bombieri–Lagarias 1999; Berry–Keating 1999; Connes 1999; Artin–Mazur 1965; Ruelle 1976; Ihara 1966; Hashimoto 1989; Bass 1992; Lubotzky–Phillips–Sarnak 1988; Friedman 2008; Hasse 1933; Weil 1948; Deligne 1974.
 
 *Written November 2026. The pictures and numbers come from the scripts in this repository; the history of each idea comes from the published literature named above.*
+
+---
+
+## 14. Where the journey went next
+
+*Added December 4, 2026. Nothing in sections 1–13 changes.*
+
+The exploration kept going in two sister repositories, with the same habits: pictures first, a look-alike control for every idea, and every claim tagged.
+
+**[Fang & Fox Lemma Office](https://github.com/ShadowAlzazel/Fang-and-Fox-Lemma-Office)** ([web page](https://shadowalzazel.github.io/Fang-and-Fox-Lemma-Office/)) writes proofs that a mathematician can follow, with Lean 4 as the receipt. Two of its threads start here.
+
+- **Li's criterion.** Section 11 drew Li's numbers λₙ. The Office has both directions of Li's criterion in Lean, assuming one classical fact that is not yet formalized there: the sum of m(ρ)/|ρ|² over the zeros converges (Hadamard). It also proves in Lean that ζ has no real zeros between 0 and 1 (Proven). RH itself stays open (Open).
+- **Beal flowers.** Newton maps and Belyi maps applied to Beal's equation Aˣ + Bʸ = Cᶻ, with look-alike controls in the spirit of the Davenport–Heilbronn test in section 10. Stage 05 proves that no fixed Newton map can preserve the full marked pullback once x, y ≥ 3, and reduces the case of two cubes to a rational descent, checked against Bruin's theorem for n = 5 (Proven, for those statements). Beal's conjecture is untouched (Open).
+
+**[Black Swan Jeweled Math](https://github.com/ShadowAlzazel/black-swan-jeweled-math)** ([web page](https://shadowalzazel.github.io/black-swan-jeweled-math/)) asks the same kind of question about Boolean satisfiability (SAT). Its control is the XOR-SAT look-alike: formulas that resemble hard 3-SAT but fall at once to linear algebra, the role the Davenport–Heilbronn function plays here. Its Experiment 11 asks what a cut through a 3-SAT formula must remember. On a square grid a straight cut of height h carries exactly F(h + 2) types, a Fibonacci number, so the golden ratio appears again (Proven). Whether P = NP is untouched (Open).
