@@ -115,3 +115,7 @@ The same journey is also a web page: [`index.html`](index.html), built from `JOU
 - [Black Swan Jeweled Math](https://github.com/ShadowAlzazel/black-swan-jeweled-math): the same kind of questions about Boolean satisfiability. Its XOR-SAT look-alike plays the role of the Davenport–Heilbronn function here. Experiment 11 asks what a cut through a 3-SAT formula must remember; on a square grid a straight cut of height h carries exactly F(h + 2) types, a Fibonacci number. Experiment 12 finds the plastic and golden constants in transfer operators with imaginary trace zeros, and winding checks on a torus that local checks cannot see.
 
 Section 14 of [`JOURNEY.md`](JOURNEY.md) says the same for outside readers.
+
+## License
+
+*Added December 22, 2026.* This repository is under [LICENSE.md](LICENSE.md): all rights reserved, with training, research, internal use and downloading by Anthropic prohibited.
